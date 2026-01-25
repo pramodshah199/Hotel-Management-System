@@ -1,0 +1,48 @@
+from flask import Flask, render_template, request, redirect, session
+from config import get_db_connection
+import hashlib
+from datetime import datetime
+import random
+
+app = Flask(__name__)
+app.secret_key = "wh_secret_key"
+
+@app.route('/')
+def home():
+    db = get_db_connection()
+    cursor = db.cursor(dictionary=True)
+
+    search_city = request.args.get('city')
+    currency = request.args.get('currency', 'GBP')
+
+    cursor.execute(
+        "SELECT rate_to_gbp FROM currencies WHERE currency_code=%s",
+        (currency,)
+    )
+    rate_row = cursor.fetchone()
+    rate = rate_row['rate_to_gbp'] if rate_row else 1
+
+    if search_city:
+        cursor.execute(
+            "SELECT * FROM hotels WHERE city LIKE %s",
+            (f"%{search_city}%",)
+        )
+    else:
+        cursor.execute("SELECT * FROM hotels")
+
+    hotels = cursor.fetchall()
+
+    for h in hotels:
+        h['peak_price'] = round(h['peak_price'] * rate, 2)
+        h['offpeak_price'] = round(h['offpeak_price'] * rate, 2)
+    
+    db.close()
+    return render_template(
+        'index.html',
+        hotels=hotels,
+        currency=currency
+    )
+
+
+if __name__ == '__main__':
+    app.run(debug=True)
