@@ -165,6 +165,21 @@ def book(hotel_id):
     db.close()
     return render_template('booking.html', hotel=hotel)
 
+@app.route('/receipt/<booking_code>')
+def receipt(booking_code):
+    db = get_db_connection()
+    cursor = db.cursor(dictionary=True)
+
+    cursor.execute("""
+        SELECT b.*, h.city
+        FROM bookings b
+        JOIN hotels h ON b.hotel_id = h.hotel_id
+        WHERE b.booking_code=%s
+    """, (booking_code,))
+
+    booking = cursor.fetchone()
+    return render_template('receipt.html', booking=booking)
+
 
 if __name__ == '__main__':
     app.run(debug=True)
