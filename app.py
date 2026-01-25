@@ -67,6 +67,29 @@ def register():
     return render_template('register.html')
 
 
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        email = request.form['email']
+        password = hash_password(request.form['password'])
+
+        db = get_db_connection()
+        cursor = db.cursor(dictionary=True)
+        cursor.execute(
+            "SELECT * FROM users WHERE email=%s AND password=%s",
+            (email, password)
+        )
+        user = cursor.fetchone()
+
+        if user:
+            session['user'] = user['full_name']
+            session['role'] = user['role']
+            return redirect('/')
+
+        return "Invalid login details"
+
+    return render_template('login.html')
+
 
 if __name__ == '__main__':
     app.run(debug=True)
