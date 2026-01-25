@@ -216,6 +216,49 @@ def cancel_booking(booking_code):
     <a href="/">Home</a>
     """
 
+@app.route('/admin')
+def admin_dashboard():
+    if 'role' not in session or session['role'] != 'admin':
+        return "Access Denied"
+
+    db = get_db_connection()
+    cursor = db.cursor(dictionary=True)
+
+    cursor.execute("""
+        SELECT MONTH(booking_date) AS month,
+               SUM(total_price) AS total
+        FROM bookings
+        WHERE status='booked'
+        GROUP BY MONTH(booking_date)
+    """)
+    monthly = cursor.fetchall()
+
+    cursor.execute("""
+        SELECT h.city, SUM(b.total_price) AS total
+        FROM bookings b
+        JOIN hotels h ON b.hotel_id = h.hotel_id
+        WHERE b.status='booked'
+        GROUP BY h.city
+    """)
+    hotel_sales = cursor.fetchall()
+
+    cursor.execute("""
+        SELECT u.full_name, SUM(b.total_price) AS total
+        FROM bookings b
+        JOIN users u ON b.user_id = u.user_id
+        WHERE b.status='booked'
+        GROUP BY u.full_name
+        ORDER BY total DESC
+        LIMIT 5
+    """)
+    customers = cursor.fetchall()
+
+    return render_template(
+        'admin.html',
+        monthly=monthly,
+        hotel_sales=hotel_sales,
+        customers=customers
+    )
 
 if __name__ == '__main__':
     app.run(debug=True)
