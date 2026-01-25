@@ -260,5 +260,39 @@ def admin_dashboard():
         customers=customers
     )
 
+
+@app.route('/change-password', methods=['GET', 'POST'])
+def change_password():
+    if 'user' not in session:
+        return redirect('/login')
+
+    if request.method == 'POST':
+        old_password = hash_password(request.form['old_password'])
+        new_password = hash_password(request.form['new_password'])
+
+        db = get_db_connection()
+        cursor = db.cursor(dictionary=True)
+
+        cursor.execute(
+            "SELECT * FROM users WHERE full_name=%s AND password=%s",
+            (session['user'], old_password)
+        )
+        user = cursor.fetchone()
+
+        if not user:
+            return "Old password is incorrect"
+
+        cursor.execute(
+            "UPDATE users SET password=%s WHERE user_id=%s",
+            (new_password, user['user_id'])
+        )
+        db.commit()
+
+        return "Password changed successfully"
+
+    return render_template('change_password.html')
+
+
+
 if __name__ == '__main__':
     app.run(debug=True)
