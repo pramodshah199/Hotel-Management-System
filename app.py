@@ -95,6 +95,76 @@ def logout():
     session.clear()
     return redirect('/')
 
+@app.route('/book/<int:hotel_id>', methods=['GET', 'POST'])
+def book(hotel_id):
+    if 'user' not in session:
+        return redirect('/login')
+
+    db = get_db_connection()
+    cursor = db.cursor(dictionary=True)
+    cursor.execute("SELECT * FROM hotels WHERE hotel_id=%s", (hotel_id,))
+    hotel = cursor.fetchone()
+
+    if request.method == 'POST':
+        checkin = datetime.strptime(request.form['checkin'], "%Y-%m-%d")
+        checkout = datetime.strptime(request.form['checkout'], "%Y-%m-%d")
+        
+        cursor.execute("""
+            SELECT COUNT(*) as booked_count FROM bookings 
+            WHERE hotel_id = %s AND status = 'booked'
+            AND NOT (checkout_date <= %s OR checkin_date >= %s)
+        """, (hotel_id, checkin.date(), checkout.date()))
+        
+        booked_count = cursor.fetchone()['booked_count']
+        
+        if booked_count >= hotel['capacity']:
+            db.close()
+            return "Sorry, this hotel is fully booked for the selected dates."
+
+        nights = (checkout - checkin).days
+        if nights <= 0 or nights > 30:
+            return "Invalid stay duration."
+
+        month = checkin.month
+        peak = month in [4, 5, 6, 7, 8, 11, 12]
+        base_price = hotel['peak_price'] if peak else hotel['offpeak_price']
+        
+        room_type = request.form['room_type'].strip().lower()
+        guests = int(request.form['guests'])
+        price_per_night = base_price
+
+        if room_type == 'double':
+            price_per_night += base_price * 0.20
+            if guests == 2: price_per_night += base_price * 0.10
+        elif room_type == 'family':
+            price_per_night += base_price * 0.50
+
+        advance_days = (checkin.date() - datetime.today().date()).days
+        discount_rate = 0
+        if 80 <= advance_days <= 90: discount_rate = 0.30
+        elif 60 <= advance_days <= 79: discount_rate = 0.20
+        elif 45 <= advance_days <= 59: discount_rate = 0.10
+
+        subtotal = price_per_night * nights
+        total_price = round(subtotal * (1 - discount_rate), 2)
+        booking_code = "WH" + str(random.randint(10000, 99999))
+
+        cursor.execute("SELECT user_id FROM users WHERE full_name=%s", (session['user'],))
+        user_id = cursor.fetchone()['user_id']
+
+        cursor.execute("""
+            INSERT INTO bookings (booking_code, user_id, hotel_id, room_type, guests, 
+            checkin_date, checkout_date, booking_date, total_price, discount, status)
+            VALUES (%s,%s,%s,%s,%s,%s,%s,CURDATE(),%s,%s,'booked')
+        """, (booking_code, user_id, hotel_id, room_type, guests, checkin.date(), checkout.date(), total_price, discount_rate))
+        
+        db.commit()
+        db.close()
+        return redirect(f"/receipt/{booking_code}")
+
+    db.close()
+    return render_template('booking.html', hotel=hotel)
+
 
 if __name__ == '__main__':
     app.run(debug=True)
