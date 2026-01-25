@@ -294,6 +294,39 @@ def change_password():
     return render_template('change_password.html')
 
 
+
+
+@app.route('/forgot-password', methods=['GET', 'POST'])
+def forgot_password():
+    if request.method == 'POST':
+        email = request.form['email']
+        new_password = request.form['new_password']
+
+  
+        hashed_password = hash_password(new_password)
+
+        db = get_db_connection()
+        cursor = db.cursor(dictionary=True)
+
+     
+        cursor.execute("SELECT * FROM users WHERE email=%s", (email,))
+        user = cursor.fetchone()
+
+        if not user:
+            return "No account found with this email"
+
+    
+        cursor.execute(
+            "UPDATE users SET password=%s WHERE user_id=%s",
+            (hashed_password, user['user_id'])
+        )
+        db.commit()
+
+        return "Password reset successfully. You can now log in."
+
+    return render_template('forgot_password.html')
+
+
 # @app.route("/init-db")
 # def init_db():
 #     sql_script = """
