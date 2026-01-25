@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Receipt #{{ booking.booking_code }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='receipt.css') }}">
+</head>
+<body>
+    <div class="receipt-card">
+        <div class="receipt-header">
+            <h2>Booking Receipt</h2>
+            <p class="booking-id">ID: <strong>{{ booking.booking_code }}</strong></p>
+            
+            {% if booking.status == 'booked' %}
+                <div class="status-banner success">Confirmed</div>
+            {% else %}
+                <div class="status-banner danger">Cancelled</div>
+            {% endif %}
+        </div>
+
+        <table class="receipt-table">
+            <tr>
+                <td>Destination</td>
+                <td><strong>{{ booking.city }}</strong></td>
+            </tr>
+            <tr>
+                <td>Room Type</td>
+                <td>{{ booking.room_type|title }}</td>
+            </tr>
+            <tr>
+                <td>Guests</td>
+                <td>{{ booking.guests }} Guest(s)</td>
+            </tr>
+            <tr>
+                <td>Stay Dates</td>
+                <td>{{ booking.checkin_date }} to {{ booking.checkout_date }}</td>
+            </tr>
+            <tr class="price-row">
+                <td>Total Price</td>
+                <td class="price">£{{ booking.total_price }}</td>
+            </tr>
+            {% if booking.status != 'booked' %}
+            <tr class="cancellation-row">
+                <td>Cancellation Fee</td>
+                <td>£{{ booking.cancellation_charge }}</td>
+            </tr>
+            {% endif %}
+        </table>
+
+        <div class="receipt-actions no-print">
+            <button class="print-btn" onclick="window.print()">
+                <i class="icon">⎙</i> Print / Download PDF
+            </button>
+
+            {% if booking.status == 'booked' %}
+                <form method="POST" action="/cancel/{{ booking.booking_code }}">
+                    <button class="cancel-btn">Cancel Booking</button>
+                </form>
+            {% endif %}
+            
+            <a href="/" class="back-link">Return to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

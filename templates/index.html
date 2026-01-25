@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>World Hotels Booking System</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<div class="nav">
+    <a href="/">Home</a>
+
+    {% if session.get('role') == 'admin' %}
+        <a href="/admin">Admin Dashboard</a>
+    {% endif %}
+
+    {% if session.get('user') %}
+        <a href="/change-password">Change Password</a>
+        <a href="/logout">Logout</a>
+    {% else %}
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    {% endif %}
+</div>
+<div class="container">
+
+    <h2>World Hotels Booking System</h2>
+    <p>Luxury hotels across UK cities</p>
+
+    <form method="GET">
+        <input type="text" name="city" placeholder="Search by city">
+
+        <select name="currency">
+            <option value="GBP">GBP</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="INR">INR</option>
+            <option value="NPR">NPR</option>
+        </select>
+
+        <button type="submit">Search</button>
+    </form>
+    <br>
+
+    
+
+
+    {% if hotels %}
+        {% for hotel in hotels %}
+            <div class="hotel-card">
+                <img src="{{ url_for('static', filename=loop.index ~ '.jpg') }}"
+                     alt="Luxury Hotel">
+
+
+                <div class="content">
+                    <h3>{{ hotel.city }}</h3>
+
+                    <p><strong>Total Rooms:</strong> {{ hotel.total_rooms }}</p>
+                    <p><strong>Peak Price:</strong> {{ currency }} {{ hotel.peak_price }}</p>
+                    <p><strong>Off-Peak Price:</strong> {{ currency }} {{ hotel.offpeak_price }}</p>
+
+                    {% if session.get('user') %}
+                        <a href="/book/{{ hotel.hotel_id }}">
+                            <button>Book Now</button>
+                        </a>
+                    {% else %}
+                        
+                        <p><em>Please login to book</em></p>
+                    {% endif %}
+                </div>
+
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No hotels found.</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

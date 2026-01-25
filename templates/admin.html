@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Insights | YourApp</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body class="admin-body">
+    <div class="dashboard-wrapper">
+        <header class="admin-header">
+            <h1>Admin Dashboard</h1>
+            <a href="/" class="outline-btn">View Website</a>
+        </header>
+
+        <main class="dashboard-content">
+            <div class="dashboard-grid">
+                
+                <section class="table-card">
+                    <h3>Monthly Revenue</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Month</th>
+                                    <th>Revenue</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in monthly %}
+                                <tr>
+                                    <td>{{ row.month }}</td>
+                                    <td class="bold-text">£{{ row.total }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="table-card">
+                    <h3>Sales Per City</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>City</th>
+                                    <th>Total Sales</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in hotel_sales %}
+                                <tr>
+                                    <td>{{ row.city }}</td>
+                                    <td class="bold-text">£{{ row.total }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="table-card wide">
+                    <h3>Top Performing Customers</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer Name</th>
+                                    <th>Total Spent</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in customers %}
+                                <tr>
+                                    <td>{{ row.full_name }}</td>
+                                    <td class="status-pill highlight">£{{ row.total }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+</body>
+</html>
