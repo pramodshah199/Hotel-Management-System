@@ -1,0 +1,80 @@
+/* Container and Header */
+.booking-container {
+    background: #fff;
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+.booking-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.location-badge {
+    display: inline-block;
+    background: #eef5ff;
+    color: #4A90E2;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+/* Date Row Alignment */
+.date-row {
+    display: flex;
+    gap: 15px;
+}
+
+.date-row .input-group {
+    flex: 1;
+}
+
+/* Styled Select & Number Inputs */
+select, input[type="number"], input[type="date"] {
+    width: 90%;
+    padding: 12px;
+    border: 1.5px solid #eee;
+    border-radius: 8px;
+    background-color: #fafafa;
+    font-size: 1rem;
+    color: #333;
+    appearance: none;
+    margin-bottom: 10px;
+}
+
+/* Action Button */
+.book-btn {
+    width: 100%;
+    background-color: #27ae60; /* Green for "Go/Success" actions */
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: transform 0.1s, background 0.3s;
+}
+
+.book-btn:hover {
+    background-color: #219150;
+}
+
+.book-btn:active {
+    transform: scale(0.98);
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 1.5rem;
+    color: #888;
+    text-decoration: none;
+    font-size: 0.9rem;
+}

@@ -1,0 +1,90 @@
+/* Dashboard Layout */
+.admin-body {
+    background-color: #f0f2f5;
+    color: #1c1e21;
+    margin: 0;
+    padding: 20px;
+}
+
+.dashboard-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.table-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.table-card.wide {
+    grid-column: span 2;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th {
+    text-align: left;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #888;
+    padding: 12px 8px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+td {
+    padding: 14px 8px;
+    border-bottom: 1px solid #f9f9f9;
+}
+
+tr:hover {
+    background-color: #fcfcfc;
+}
+
+.bold-text {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.status-pill {
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #eef5ff;
+    color: #4A90E2;
+    font-weight: bold;
+}
+
+
+.outline-btn {
+    text-decoration: none;
+    color: #4A90E2;
+    border: 1px solid #4A90E2;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.outline-btn:hover {
+    background: #4A90E2;
+    color: white;
+}

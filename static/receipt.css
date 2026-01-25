@@ -1,0 +1,109 @@
+/* Receipt Container */
+.receipt-card {
+    background: #fff;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.receipt-header {
+    text-align: center;
+    border-bottom: 2px dashed #eee;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.booking-id { color: #888; font-size: 0.9rem; }
+
+/* Status Banners */
+.status-banner {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    margin-top: 10px;
+}
+.success { background: #e8f5e9; color: #2e7d32; }
+.danger { background: #ffebee; color: #c62828; }
+
+/* Table Styling */
+.receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+.receipt-table td {
+    padding: 12px 0;
+    border-bottom: 1px solid #f9f9f9;
+    color: #555;
+}
+
+.receipt-table td:last-child {
+    text-align: right;
+    color: #222;
+}
+
+.price-row td {
+    border-top: 2px solid #eee;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #000 !important;
+    padding-top: 20px;
+}
+
+/* Buttons and Links */
+.receipt-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.print-btn {
+    background: #444;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cancel-btn {
+    background: #fff;
+    color: #d32f2f;
+    border: 1px solid #d32f2f;
+    padding: 10px;
+    width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.cancel-btn:hover { background: #fff5f5; }
+
+.back-link {
+    text-align: center;
+    display: block;
+    margin-top: 20px;
+    color: #4A90E2;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+/* PRINT RULES */
+@media print {
+    .no-print, .back-link, .receipt-actions {
+        display: none !important;
+    }
+    .receipt-card {
+        box-shadow: none;
+        border: none;
+        margin: 0;
+        width: 100%;
+    }
+}
