@@ -180,6 +180,42 @@ def receipt(booking_code):
     booking = cursor.fetchone()
     return render_template('receipt.html', booking=booking)
 
+@app.route('/cancel/<booking_code>', methods=['POST'])
+def cancel_booking(booking_code):
+    db = get_db_connection()
+    cursor = db.cursor(dictionary=True)
+
+    cursor.execute(
+        "SELECT * FROM bookings WHERE booking_code=%s",
+        (booking_code,)
+    )
+    booking = cursor.fetchone()
+
+    if not booking:
+        return "Booking not found"
+
+    days_since_booking = (datetime.today().date() - booking['booking_date']).days
+    charge = 0
+
+    if days_since_booking < 30:
+        charge = booking['total_price']
+    elif 30 <= days_since_booking <= 60:
+        charge = booking['total_price'] * 0.5
+
+    cursor.execute("""
+        UPDATE bookings
+        SET status='cancelled', cancellation_charge=%s
+        WHERE booking_code=%s
+    """, (charge, booking_code))
+
+    db.commit()
+
+    return f"""
+    Booking Cancelled<br>
+    Cancellation Charge: GBP {round(charge,2)}<br>
+    <a href="/">Home</a>
+    """
+
 
 if __name__ == '__main__':
     app.run(debug=True)
