@@ -48,5 +48,25 @@ def hash_password(password):
 
 
 
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    if request.method == 'POST':
+        name = request.form['name']
+        email = request.form['email']
+        password = hash_password(request.form['password'])
+
+        db = get_db_connection()
+        cursor = db.cursor()
+        cursor.execute(
+            "INSERT INTO users (full_name, email, password) VALUES (%s,%s,%s)",
+            (name, email, password)
+        )
+        db.commit()
+        return redirect('/login')
+
+    return render_template('register.html')
+
+
+
 if __name__ == '__main__':
     app.run(debug=True)
