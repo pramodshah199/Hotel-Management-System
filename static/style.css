@@ -1,6 +1,4 @@
-/* ================================
-   GLOBAL RESET
-================================ */
+
 * {
     margin: 0;
     padding: 0;
@@ -13,9 +11,6 @@ body {
     color: #333;
 }
 
-/* ================================
-   NAVBAR (GOIBIBO STYLE)
-================================ */
 .nav {
     background: #ffffff;
     padding: 15px 30px;
@@ -35,18 +30,13 @@ body {
     color: #e65100;
 }
 
-/* ================================
-   CONTAINER
-================================ */
+
 .container {
     width: 90%;
     max-width: 1200px;
     margin: 25px auto;
 }
 
-/* ================================
-   HEADINGS
-================================ */
 h2 {
     font-size: 26px;
     margin-bottom: 10px;
@@ -57,9 +47,7 @@ p {
     color: #555;
 }
 
-/* ================================
-   SEARCH BAR (GOIBIBO STYLE)
-================================ */
+
 form {
     background: white;
     padding: 15px;
@@ -85,9 +73,7 @@ form select:focus {
     border-color: #ff6f00;
 }
 
-/* ================================
-   BUTTONS (ORANGE)
-================================ */
+
 button {
     background: linear-gradient(90deg, #ff9800, #ff6f00);
     color: white;
@@ -105,9 +91,7 @@ button:hover {
     transform: translateY(-1px);
 }
 
-/* ================================
-   HOTEL CARD (GOIBIBO STYLE)
-================================ */
+
 .hotel-card {
     background: white;
     border-radius: 10px;
@@ -122,14 +106,14 @@ button:hover {
     transform: scale(1.01);
 }
 
-/* IMAGE */
+
 .hotel-card img {
     width: 300px;
     height: 200px;
     object-fit: cover;
 }
 
-/* CONTENT */
+
 .hotel-card .content {
     padding: 15px 20px;
     flex: 1;
@@ -144,14 +128,12 @@ button:hover {
     font-size: 14px;
 }
 
-/* BOOK BUTTON ALIGN */
+
 .hotel-card button {
     margin-top: 12px;
 }
 
-/* ================================
-   TABLES (ADMIN)
-================================ */
+
 table {
     width: 100%;
     margin-top: 20px;
@@ -172,9 +154,7 @@ td {
     text-align: center;
 }
 
-/* ================================
-   RECEIPT CARD
-================================ */
+
 .receipt {
     background: white;
     padding: 25px;
@@ -182,9 +162,7 @@ td {
     box-shadow: 0 4px 12px rgba(0,0,0,0.12);
 }
 
-/* ================================
-   RESPONSIVE (MOBILE)
-================================ */
+
 @media (max-width: 768px) {
 
     .nav {
@@ -208,3 +186,9 @@ td {
         width: 100%;
     }
 }
+
+
+
+
+
+
